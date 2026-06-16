@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="black">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyHub | Quiz · Videos · Planner · Notes</title>
+    <meta name="description" content="Free study hub with quizzes, curated YouTube videos, planner, and notes. Zero API keys.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="sb-header">
+            <div class="sb-logo">S</div>
+            <div class="sb-brand">
+                <span class="sb-name">StudyHub</span>
+                <span class="sb-tag">Quiz · Watch · Plan</span>
+            </div>
+        </div>
+        <nav class="sb-nav">
+            <button class="nav-item active" data-panel="p-quiz" id="nav-quiz">
+                <span class="nav-icon">🧠</span><span>Quizzes</span>
+            </button>
+            <button class="nav-item" data-panel="p-vids" id="nav-vids">
+                <span class="nav-icon">📺</span><span>Videos</span>
+            </button>
+            <button class="nav-item" data-panel="p-plan" id="nav-plan">
+                <span class="nav-icon">📅</span><span>Planner</span>
+            </button>
+            <button class="nav-item" data-panel="p-notes" id="nav-notes">
+                <span class="nav-icon">📝</span><span>Notes</span>
+            </button>
+        </nav>
+        <div class="sb-footer">
+            <button class="theme-toggle-btn" id="theme-toggle">
+                <span id="theme-icon">🌙</span><span id="theme-label">Switch to White</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <!-- ===== PANEL 1: QUIZZES ===== -->
+        <section class="panel active" id="p-quiz">
+            <header class="p-header">
+                <div>
+                    <span class="p-pretitle">Test Your Knowledge</span>
+                    <h1>🧠 Quiz Arena</h1>
+                </div>
+                <div class="p-stats">
+                    <div class="stat-pill">
+                        <span class="stat-val" id="stat-streak">0</span>
+                        <span class="stat-lbl">🔥 Streak</span>
+                    </div>
+                    <div class="stat-pill">
+                        <span class="stat-val" id="stat-quizzes-done">0</span>
+                        <span class="stat-lbl">Completed</span>
+                    </div>
+                </div>
+            </header>
+
+            <div id="quiz-select">
+                <div class="quiz-subject-row">
+                    <input type="text" class="inp" id="quiz-subject-input" placeholder="Type a subject: Math, Physics, Biology, History...">
+                    <button class="btn btn-p" id="quiz-go-btn">Go</button>
+                </div>
+                <div class="quiz-tags" id="quiz-tags">
+                    <button class="quiz-tag" data-q="math">📐 Math</button>
+                    <button class="quiz-tag" data-q="physics">⚛️ Physics</button>
+                    <button class="quiz-tag" data-q="biology">🧬 Biology</button>
+                    <button class="quiz-tag" data-q="chemistry">🧪 Chemistry</button>
+                    <button class="quiz-tag" data-q="cs">💻 CS</button>
+                    <button class="quiz-tag" data-q="history">🏛️ History</button>
+                    <button class="quiz-tag" data-q="literature">📖 Literature</button>
+                    <button class="quiz-tag" data-q="economics">📊 Economics</button>
+                    <button class="quiz-tag" data-q="psychology">🧠 Psychology</button>
+                    <button class="quiz-tag" data-q="philosophy">🤔 Philosophy</button>
+                    <button class="quiz-tag" data-q="business">💼 Business</button>
+                    <button class="quiz-tag" data-q="marketing">📈 Marketing</button>
+                    <button class="quiz-tag" data-q="engineering">⚙️ Engineering</button>
+                    <button class="quiz-tag" data-q="medicine">⚕️ Medicine</button>
+                    <button class="quiz-tag" data-q="law">⚖️ Law</button>
+                </div>
+                <div id="quiz-grid-wrap"></div>
+            </div>
+
+            <div class="card hidden" id="quiz-active"></div>
+        </section>
+
+        <!-- ===== PANEL 2: VIDEOS ===== -->
+        <section class="panel" id="p-vids">
+            <header class="p-header">
+                <div>
+                    <span class="p-pretitle">Watch & Learn — No API Key</span>
+                    <h1>📺 Video Library</h1>
+                </div>
+                <div class="p-stats">
+                    <div class="stat-pill">
+                        <span class="stat-val" id="stat-vids-watched">0</span>
+                        <span class="stat-lbl">Watched</span>
+                    </div>
+                </div>
+            </header>
+            <div class="yt-tags" id="yt-tags">
+                <button class="yt-tag active" data-q="all">🌟 All</button>
+                <button class="yt-tag" data-q="business">💼 Business</button>
+                <button class="yt-tag" data-q="marketing">📈 Marketing</button>
+                <button class="yt-tag" data-q="cs">💻 CS</button>
+                <button class="yt-tag" data-q="engineering">⚙️ Engineering</button>
+                <button class="yt-tag" data-q="medicine">⚕️ Medicine</button>
+                <button class="yt-tag" data-q="law">⚖️ Law</button>
+                <button class="yt-tag" data-q="math">📐 Math</button>
+                <button class="yt-tag" data-q="physics">⚛️ Physics</button>
+                <button class="yt-tag" data-q="biology">🧬 Biology</button>
+                <button class="yt-tag" data-q="chemistry">🧪 Chemistry</button>
+            </div>
+            <div class="yt-tags yt-level-tags" id="yt-level-tags" style="margin-top: 10px; background: rgba(0,0,0,0.1); border-radius: 8px; padding: 5px;">
+                <button class="yt-level-tag active" data-lvl="all">🎓 All Levels</button>
+                <button class="yt-level-tag" data-lvl="middle">🏫 Middle School</button>
+                <button class="yt-level-tag" data-lvl="high">🎒 High School</button>
+                <button class="yt-level-tag" data-lvl="college">🏛️ College</button>
+            </div>
+            <div class="yt-player card" id="yt-player">
+                <div class="yt-player-bar">
+                    <span class="yt-player-title" id="yt-player-title">Now Playing</span>
+                    <button class="btn btn-sm btn-s" id="yt-player-close">✕ Close</button>
+                </div>
+                <iframe id="yt-iframe" allowfullscreen title="Video Player"></iframe>
+            </div>
+            <div class="yt-grid" id="yt-grid"></div>
+        </section>
+
+        <!-- ===== PANEL 3: PLANNER ===== -->
+        <section class="panel" id="p-plan">
+            <header class="p-header">
+                <div>
+                    <span class="p-pretitle">Organize Your Time</span>
+                    <h1>📅 Planning Cockpit</h1>
+                </div>
+                <div class="p-stats">
+                    <div class="stat-pill"><span class="stat-val" id="stat-events">0</span><span class="stat-lbl">Events</span></div>
+                    <div class="stat-pill"><span class="stat-val" id="stat-focus-h">0.0h</span><span class="stat-lbl">Focus Today</span></div>
+                </div>
+            </header>
+            <div class="planner-top">
+                <div class="tabs" id="planner-tabs" style="margin-bottom:0">
+                    <button class="tab active" data-view="month">Month</button>
+                    <button class="tab" data-view="week">Week</button>
+                    <button class="tab" data-view="day">Day</button>
+                </div>
+                <button class="btn btn-sm btn-p" id="btn-add-event">+ Add Event</button>
+            </div>
+            <div class="planner-grid">
+                <div>
+                    <div class="card" id="view-month">
+                        <div class="cal-nav"><button class="cal-nav-btn" id="cal-prev">‹</button><span class="cal-title" id="cal-title">June 2026</span><button class="cal-nav-btn" id="cal-next">›</button></div>
+                        <div class="cal-weekdays"><span class="cal-wd">Mon</span><span class="cal-wd">Tue</span><span class="cal-wd">Wed</span><span class="cal-wd">Thu</span><span class="cal-wd">Fri</span><span class="cal-wd">Sat</span><span class="cal-wd">Sun</span></div>
+                        <div class="cal-days" id="cal-days"></div>
+                        <div class="cal-events" id="cal-events"></div>
+                    </div>
+                    <div class="card hidden" id="view-week"><div class="cal-nav"><button class="cal-nav-btn" id="wk-prev">‹</button><span class="cal-title" id="wk-title">Week</span><button class="cal-nav-btn" id="wk-next">›</button></div><div class="week-grid" id="week-grid"></div></div>
+                    <div class="card hidden" id="view-day"><div class="cal-nav"><button class="cal-nav-btn" id="dy-prev">‹</button><span class="cal-title" id="dy-title">Today</span><button class="cal-nav-btn" id="dy-next">›</button></div><div class="day-timeline" id="day-timeline"></div></div>
+                </div>
+                <div class="card timer-card" id="timer-card">
+                    <h3 class="card-title"><span class="ic">⏱️</span> Focus Timer</h3>
+                    <div class="timer-modes" id="timer-modes">
+                        <button class="timer-mode active" data-m="25">Pomodoro</button>
+                        <button class="timer-mode" data-m="50">Deep Work</button>
+                        <button class="timer-mode" data-m="5">Short Break</button>
+                        <button class="timer-mode" data-m="15">Long Break</button>
+                    </div>
+                    <div class="timer-ring-wrap">
+                        <svg class="timer-svg" viewBox="0 0 200 200"><circle class="timer-ring-bg" cx="100" cy="100" r="88"></circle><circle class="timer-ring-fg" id="timer-fg" cx="100" cy="100" r="88" stroke-dasharray="553" stroke-dashoffset="0"></circle></svg>
+                        <div class="timer-center"><span class="timer-digits" id="timer-digits">25:00</span><span class="timer-phase" id="timer-phase">Ready</span></div>
+                    </div>
+                    <div class="timer-ctrls">
+                        <button class="btn btn-s btn-icon" id="timer-reset" title="Reset">↺</button>
+                        <button class="btn btn-p btn-glow" id="timer-toggle">Start Focus</button>
+                        <button class="btn btn-s btn-icon" id="timer-skip" title="Skip">⏭</button>
+                    </div>
+                    <p class="timer-sessions" id="timer-info">Session 1</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PANEL 4: NOTES ===== -->
+        <section class="panel" id="p-notes">
+            <header class="p-header"><div><span class="p-pretitle">Your Workspace</span><h1>📝 Notes</h1></div></header>
+            <div class="notes-layout">
+                <div class="notes-sidebar" id="notes-sidebar">
+                    <button class="note-create-btn" id="note-create-btn">+ New Note</button>
+                </div>
+                <div class="note-editor card" id="note-editor">
+                    <div class="note-editor-head">
+                        <input type="text" class="note-title-input" id="note-title" placeholder="Untitled Note">
+                        <span class="badge badge-a" id="note-date-badge"></span>
+                    </div>
+                    <textarea class="note-textarea" id="note-textarea" placeholder="Start writing your notes here..."></textarea>
+                    <div class="note-footer">
+                        <span id="note-char-count">0 characters</span>
+                        <span class="saved-ind" id="note-saved-ind">✓ Saved</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- EVENT MODAL -->
+<div class="modal" id="modal-event">
+    <div class="modal-box card">
+        <div class="modal-head"><h3 class="modal-title">📅 New Event</h3><button class="modal-x" id="event-close">×</button></div>
+        <form id="event-form">
+            <div class="form-g"><label class="form-l" for="ev-title">Title</label><input type="text" class="inp" id="ev-title" placeholder="Physics Study Session" required></div>
+            <div class="form-row">
+                <div class="form-g"><label class="form-l" for="ev-date">Date</label><input type="date" class="inp" id="ev-date" required></div>
+                <div class="form-g"><label class="form-l" for="ev-time">Time</label><input type="time" class="inp" id="ev-time" required></div>
+            </div>
+            <div class="form-row">
+                <div class="form-g"><label class="form-l" for="ev-duration">Duration (min)</label><input type="number" class="inp" id="ev-duration" value="60" min="15" max="480"></div>
+                <div class="form-g"><label class="form-l" for="ev-color">Color</label>
+                    <select class="sel" id="ev-color" style="width:100%"><option value="#8b5cf6">🟣 Purple</option><option value="#3b82f6">🔵 Blue</option><option value="#22c55e">🟢 Green</option><option value="#f59e0b">🟡 Yellow</option><option value="#ef4444">🔴 Red</option></select>
+                </div>
+            </div>
+            <div class="modal-foot"><button type="button" class="btn btn-s" id="event-cancel">Cancel</button><button type="submit" class="btn btn-p">Add Event</button></div>
+        </form>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
